@@ -1,7 +1,10 @@
 {
   "functions": {
-    "api/audit.js": {
-      "maxDuration": 60
-    }
+    "api/audit.js": { "maxDuration": 60 },
+    "api/sitemap.js": { "maxDuration": 30 },
+    "api/page-check.js": { "maxDuration": 30 },
+    "api/link-check.js": { "maxDuration": 30 },
+    "api/site-meta.js": { "maxDuration": 30 },
+    "api/admin-check.js": { "maxDuration": 10 }
   }
 }

@@ -61,3 +61,13 @@
   .issue-where{border-inline-start:3px solid #000!important}
   .issue-code{background:#f3f3f3!important;color:#000!important;border:1px solid #bbb!important}
 }
+
+/* Site-wide crawl tables */
+.table-wrap{overflow-x:auto;margin:8px 0}
+.crawl-table{width:100%;border-collapse:collapse;font-size:13px}
+.crawl-table th,.crawl-table td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top;word-break:break-word}
+.crawl-table th{background:rgba(255,255,255,.04);font-weight:800}
+@media print{
+  .crawl-table th,.crawl-table td{border:1px solid #999!important}
+  .crawl-table th{background:#eee!important}
+}
