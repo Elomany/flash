@@ -1,0 +1,38 @@
+/* Audit box (Live Monitoring page) */
+.audit-box{margin-top:28px}
+.audit-form{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.audit-form input{flex:1;min-width:220px;direction:ltr;text-align:left}
+.audit-form .btn{min-height:47px}
+
+#audit-results{margin-top:22px}
+.audit-url{color:var(--electric);font-family:var(--font-mono);font-size:13px;direction:ltr;text-align:left}
+.audit-warn{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,184,77,.35);background:rgba(255,184,77,.07);color:var(--accent2);font-size:14px}
+
+.audit-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.audit-score{padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);text-align:center}
+.audit-score strong{display:block;font-family:var(--font-mono);font-size:30px;line-height:1.1}
+.audit-score small{color:var(--muted);font-size:13px}
+
+.audit-shot{display:block;width:100%;max-width:340px;margin:16px auto;border-radius:16px;border:1px solid var(--line)}
+
+.audit-tech{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.audit-tech span{padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.tech-ok{color:var(--mint);border-color:rgba(91,232,184,.35)!important}
+.tech-bad{color:var(--danger);border-color:rgba(255,107,107,.35)!important}
+.tech-info{color:var(--muted)}
+
+.audit-issues h3{font-size:20px;margin:22px 0 12px}
+.audit-ok{color:var(--mint);font-weight:700}
+.audit-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.audit-item{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.audit-item strong{font-size:15px}
+.audit-advice{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+.prio{flex:none;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap}
+.prio-high{background:rgba(255,107,107,.12);color:var(--danger);border:1px solid rgba(255,107,107,.35)}
+.prio-medium{background:rgba(255,184,77,.12);color:var(--accent);border:1px solid rgba(255,184,77,.35)}
+.prio-low{background:rgba(91,232,184,.1);color:var(--mint);border:1px solid rgba(91,232,184,.3)}
+
+@media(max-width:820px){
+  .audit-scores{grid-template-columns:repeat(2,1fr)}
+}

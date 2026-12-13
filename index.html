@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090e">
+  <meta id="page-description" name="description" content="Flash — تصميم وتطوير المواقع، الدومين والاستضافة، ومراقبة الموقع 24/7 بعد الإطلاق. ابدأ مشروعك بخطوات واضحة.">
+  <title id="page-title">Flash — موقعك جاهز، ومراقبته أذكى</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M56 14 31 54h16l-8 32 30-46H53z' fill='%23ffb84d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="audit.css">
+  <script src="script.js" defer></script>
+  <script src="audit.js" defer></script>
+</head>
+<body>
+  <canvas id="electric-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <a class="skip" href="#main" data-i18n="skip">تجاوز إلى المحتوى</a>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" data-route="home" aria-label="Flash">
+        <div class="brand-logo">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="flashGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffb84d"/>
+                <stop offset="0.6" stop-color="#ffe08a"/>
+                <stop offset="1" stop-color="#4deeea"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="url(#flashGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="195 70" transform="rotate(-55 50 50)"/>
+            <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,184,77,.25)" stroke-width="2" stroke-dasharray="6 8"/>
+            <path d="M56 14 31 54h16l-8 32 30-46H53z" fill="url(#flashGrad)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span>FLASH</span>
+          <small>WEB · MONITOR</small>
+        </div>
+      </a>
+
+      <nav class="links" aria-label="Main navigation">
+        <button class="nav-link active" data-route="home" data-i18n="nav_home">الرئيسية</button>
+        <button class="nav-link" data-route="services" data-i18n="nav_services">الخدمات</button>
+        <button class="nav-link" data-route="monitoring" data-i18n="nav_monitoring">المتابعة المباشرة</button>
+        <button class="nav-link" data-route="response" data-i18n="nav_response">بعد التنبيه</button>
+        <button class="nav-link" data-route="how" data-i18n="nav_how">طريقة الشغل</button>
+        <button class="nav-link" data-route="plans" data-i18n="nav_plans">الباقات</button>
+        <button class="nav-link" data-route="faq" data-i18n="nav_faq">الأسئلة</button>
+      </nav>
+
+      <div class="navright">
+        <a class="phone" href="tel:+201092919544">010 9291 9544</a>
+        <a class="btn small" href="#contact" data-route="contact" data-i18n="nav_cta">اطلب خدمتك</a>
+        <button class="quiet lang-toggle" id="language-toggle" type="button">English</button>
+        <details class="mobile" id="mobile-menu">
+          <summary data-i18n="menu_btn">القائمة ☰</summary>
+          <nav>
+            <a href="#home" data-route="home" data-i18n="nav_home">الرئيسية</a>
+            <a href="#services" data-route="services" data-i18n="nav_services">الخدمات</a>
+            <a href="#monitoring" data-route="monitoring" data-i18n="nav_monitoring">المتابعة المباشرة</a>
+            <a href="#response" data-route="response" data-i18n="nav_response">بعد التنبيه</a>
+            <a href="#how" data-route="how" data-i18n="nav_how">طريقة الشغل</a>
+            <a href="#plans" data-route="plans" data-i18n="nav_plans">الباقات</a>
+            <a href="#faq" data-route="faq" data-i18n="nav_faq">الأسئلة</a>
+            <a href="#contact" data-route="contact" data-i18n="nav_contact">تواصل معنا</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- PAGE: HOME -->
+    <section class="page active" data-page="home">
+      <div class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow"><span class="spark">⚡</span><span data-i18n="hero_eye">من أول فكرة لحد ما موقعك يشتغل بأعلى كفاءة</span></div>
+              <h1><span data-i18n="hero_h1_1">موقعك جاهز،</span><br><span data-i18n="hero_h1_2">ومراقبته أذكى.</span></h1>
+              <p class="lead" data-i18n="hero_lead">تصميم موقعك هو البداية. Flash بتبني موقعك بسرعة وأناقة، وتجهز الدومين والاستضافة، وتراقب الأداء والتوفر 24/7 بخطة واضحة قبل ما تبدأ.</p>
+              <div class="actions">
+                <a class="btn" href="#contact" data-route="contact" data-i18n="hero_btn1">ابدأ مشروعك الآن ←</a>
+                <a class="quiet" href="#monitoring" data-route="monitoring" data-i18n="hero_btn2">جرّب لوحة المتابعة المباشرة</a>
+              </div>
+              <div class="points">
+                <span><b class="check">✓</b> <span data-i18n="pt1">تصميم فائق السرعة</span></span>
+                <span><b class="check">✓</b> <span data-i18n="pt2">فحص كل 30 ثانية</span></span>
+                <span><b class="check">✓</b> <span data-i18n="pt3">دعم فني واضح النطاق</span></span>
+              </div>
+            </div>
+
+            <div class="visual">
+              <div class="glow-orb"></div>
+              <div class="dash">
+                <div class="dashhead">
+                  <div>
+                    <strong data-i18n="dash_title">مركز مراقبة Flash</strong>
+                    <span class="domain">flash-client.com</span>
+                  </div>
+                  <span class="demo-badge"><i class="dot"></i> <span data-i18n="dash_live">مباشر</span></span>
+                </div>
+                <div class="dashbody">
+                  <div class="status">
+                    <span class="statustitle"><i class="dot"></i> <span data-i18n="dash_status">حالة الموقع</span></span>
+                    <span class="ok">HTTP 200 · <span data-i18n="dash_online">متاح</span></span>
+                  </div>
+                  <div class="metrics">
+                    <div class="metric"><small data-i18n="dash_last">آخر فحص</small><strong id="live-tick">منذ 4 ثوانٍ</strong></div>
+                    <div class="metric"><small data-i18n="dash_ttfb">زمن الاستجابة</small><strong id="live-ms">118 ms</strong></div>
+                  </div>
+                  <div class="uptime-bars" aria-label="30-day uptime bars">
+                    <span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span>
+                    <span class="u-bar warn" title="Latency spike"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span>
+                    <span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span>
+                    <span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span><span class="u-bar"></span>
+                  </div>
+                  <div class="event"><span class="eventicon">⚡</span><span><span data-i18n="ev1_t">توفر الموقع (HTTP/S)</span><small data-i18n="ev1_d">فحص دوري وتنبيه فوري عند التوقف</small></span></div>
+                  <div class="event"><span class="eventicon">◇</span><span><span data-i18n="ev2_t">شهادة الأمان SSL</span><small data-i18n="ev2_d">صالحة · متابعة تلقائية لموعد التجديد</small></span></div>
+                  <div class="event"><span class="eventicon">⌂</span><span><span data-i18n="ev3_t">الدومين والاستضافة</span><small data-i18n="ev3_d">تنبيه مبكر قبل انتهاء الصلاحية</small></span></div>
+                </div>
+              </div>
+              <div class="float-badge"><span class="check">⚡</span><span><strong data-i18n="float_t">99.98% استقرار</strong><span data-i18n="float_d">متابعة ذكية قبل ما عميلك يلاحظ</span></span></div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box"><span class="kpi-val">30s</span><span class="kpi-label" data-i18n="kpi1">تكرار فحص التوفر (مثل Better Stack)</span></div>
+            <div class="kpi-box"><span class="kpi-val">99.9%</span><span class="kpi-label" data-i18n="kpi2">تتبع نسبة الاستقرار وSLA</span></div>
+            <div class="kpi-box"><span class="kpi-val">&lt;150ms</span><span class="kpi-label" data-i18n="kpi3">استهداف سرعة استجابة السيرفر</span></div>
+            <div class="kpi-box"><span class="kpi-val">24/7</span><span class="kpi-label" data-i18n="kpi4">رصد SSL والدومين والأخطاء</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section soft">
+        <div class="wrap">
+          <div class="heading">
+            <div class="eyebrow"><span class="spark">✦</span><span data-i18n="home_srv_eye">استكشف الصفحات</span></div>
+            <h2 data-i18n="home_srv_h2">كل خدمة ليها صفحة كاملة بالتفاصيل</h2>
+            <p data-i18n="home_srv_p">اختر القسم اللي يهمك دلوقتي لتعرف التفاصيل الفنية، الباقات، وأدوات الفحص.</p>
+          </div>
+          <div class="services-grid">
+            <article class="glow-card card"><div class="icon">✦</div><h3 data-i18n="s1_t">تصميم وتطوير المواقع</h3><p data-i18n="s1_d">مواقع سريعة ومتجاوبة بهوية عصرية وتجربة مستخدم احترافية.</p><button class="card-link" data-route="services" data-i18n="explore_page">افتح الصفحة ←</button></article>
+            <article class="glow-card card"><div class="icon">◉</div><h3 data-i18n="s2_t">المتابعة المباشرة</h3><p data-i18n="s2_d">فحص التوفر، زمن الاستجابة، SSL، ومحاكاة فحص فوري لموقعك.</p><button class="card-link" data-route="monitoring" data-i18n="explore_page">افتح الصفحة ←</button></article>
+            <article class="glow-card card"><div class="icon">⌂</div><h3 data-i18n="s3_t">الباقات وحاسبة النطاق</h3><p data-i18n="s3_d">اختار الباقة المناسبة أو جمّع احتياجات مشروعك بنفسك.</p><button class="card-link" data-route="plans" data-i18n="explore_page">افتح الصفحة ←</button></article>
+            <article class="glow-card card"><div class="icon">⚙</div><h3 data-i18n="s4_t">ما بعد التنبيه وSLA</h3><p data-i18n="s4_d">تعرف على الفرق بين الرصد والتنبيه والإصلاح قبل الاشتراك.</p><button class="card-link" data-route="response" data-i18n="explore_page">افتح الصفحة ←</button></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: SERVICES -->
+    <section class="page" data-page="services">
+      <div class="page-banner">
+        <div class="wrap">
+          <div class="breadcrumb"><button data-route="home" data-i18n="nav_home">الرئيسية</button> / <span data-i18n="nav_services">الخدمات</span></div>
+          <h1 data-i18n="srv_page_h1">خدمات Flash المتكاملة</h1>
+          <p data-i18n="srv_page_p">من التصميم البرمجي النظيف لحد استضافة الموقع ومراقبته على مدار الساعة — كل حاجة في مكان واحد.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="wrap">
+          <div class="services-grid">
+            <article class="glow-card card"><div class="icon">✦</div><h3 data-i18n="s1_t">تصميم وتطوير المواقع</h3><p data-i18n="s1_full">تصميم UI/UX مخصص يعبر عن علامتك التجارية، متجاوب 100% على الموبايل والتابلت والكمبيوتر مع كود نظيف وسريع.</p><a class="card-link" href="#contact" data-route="contact" data-i18n="req_service">اطلب الخدمة ←</a></article>
+            <article class="glow-card card"><div class="icon">◉</div><h3 data-i18n="s2_t">مراقبة الموقع 24/7</h3><p data-i18n="s2_full">فحص HTTP(S)، قياس زمن الاستجابة، مراقبة DNS، ومتابعة شهادات SSL مع تنبيهات فورية عند أي خلل.</p><a class="card-link" href="#monitoring" data-route="monitoring" data-i18n="try_sim">جرّب المحاكاة ←</a></article>
+            <article class="glow-card card"><div class="icon">⌂</div><h3 data-i18n="s3_domain_t">الدومين والاستضافة</h3><p data-i18n="s3_full">اختيار وحجز الدومين باسمك الكامل، إعداد السيرفر وربط Cloudflare وSSL، مع جدول واضح لمواعيد التجديد.</p><a class="card-link" href="#contact" data-route="contact" data-i18n="req_service">اطلب الخدمة ←</a></article>
+            <article class="glow-card card"><div class="icon">⚙</div><h3 data-i18n="s4_maint_t">الصيانة والدعم الفني</h3><p data-i18n="s4_full">تحديثات دورية، نسخ احتياطي، وحل الأعطال التقنية بناءً على نطاق دعم واضح ومتفق عليه مسبقًا.</p><a class="card-link" href="#plans" data-route="plans" data-i18n="view_plans">عرض الباقات ←</a></article>
+          </div>
+
+          <div class="media-grid">
+            <article class="glow-card media-card">
+              <div class="media-thumb">
+                <img src="https://images.unsplash.com/photo-1777503809793-e9e3c5109aa3?auto=format&fit=crop&w=1200&q=80" alt="Modern UI/UX Website Design" loading="lazy" onerror="this.style.display='none'">
+                <span class="media-tag" data-i18n="tag_design">تصميم واجهات</span>
+              </div>
+              <div class="media-body">
+                <h3 data-i18n="mc1_t">واجهات سريعة تركز على التحويل</h3>
+                <p data-i18n="mc1_d">نصمم تجربة مستخدم واضحة تخلي الزائر يفهم نشاطك في 5 ثوانٍ ويتواصل معاك فورًا.</p>
+                <div class="tech-tags"><span>Responsive UI</span><span>SEO Ready</span><span>RTL / LTR</span><span>Core Web Vitals</span></div>
+              </div>
+            </article>
+            <article class="glow-card media-card">
+              <div class="media-thumb">
+                <img src="https://images.unsplash.com/photo-1607743386760-88ac62b89b8a?auto=format&fit=crop&w=1200&q=80" alt="Dark Server & Code Monitoring" loading="lazy" onerror="this.style.display='none'">
+                <span class="media-tag" data-i18n="tag_infra">بنية ومراقبة</span>
+              </div>
+              <div class="media-body">
+                <h3 data-i18n="mc2_t">مراقبة تقنية مستوحاة من أفضل المنصات</h3>
+                <p data-i18n="mc2_d">نطبق معايير المراقبة الحديثة (مثل فحص التوفر، TTFB، SSL، وسجل الحوادث) لحماية استمرارية موقعك.</p>
+                <div class="tech-tags"><span>HTTP/S Ping</span><span>SSL Expiry</span><span>TTFB Metrics</span><span>Incident Log</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: MONITORING -->
+    <section class="page" data-page="monitoring">
+      <div class="page-banner">
+        <div class="wrap">
+          <div class="breadcrumb"><button data-route="home" data-i18n="nav_home">الرئيسية</button> / <span data-i18n="nav_monitoring">المتابعة المباشرة</span></div>
+          <h1 data-i18n="mon_page_h1">المتابعة المباشرة ورصد الأعطال</h1>
+          <p data-i18n="mon_page_p">خلي بالك من موقعك قبل ما عميلك يلاحظ المشكلة. جرّب أداة محاكاة الفحص بالأسفل وشوف المؤشرات.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="wrap">
+          <!-- Interactive Simulator -->
+          <div class="sim-box">
+            <h3 style="margin-bottom:6px" data-i18n="sim_title">⚡ محاكاة فحص حالة الموقع (Live Check Demo)</h3>
+            <p style="color:var(--muted);font-size:14px;margin-bottom:14px" data-i18n="sim_sub">اكتب أي دومين أو اختر مثالًا وشوف كيف ترصد لوحة Flash مؤشرات الاستجابة والأمان:</p>
+            <div class="preset-pills">
+              <button type="button" class="pill active" data-domain="flash-client.com">flash-client.com</button>
+              <button type="button" class="pill" data-domain="store-egypt.com">store-egypt.com</button>
+              <button type="button" class="pill" data-domain="api.company.io">api.company.io</button>
+            </div>
+            <div class="sim-controls">
+              <input id="sim-domain-input" type="text" value="flash-client.com" aria-label="Domain to test">
+              <button type="button" class="btn" id="run-sim-btn" data-i18n="sim_btn">افحص الآن ⚡</button>
+            </div>
+            <div class="sim-results">
+              <div class="sim-stat"><small data-i18n="sim_s1">الحالة (Status)</small><strong id="sim-status">200 OK</strong></div>
+              <div class="sim-stat"><small data-i18n="sim_s2">زمن الاستجابة</small><strong id="sim-ping">114 ms</strong></div>
+              <div class="sim-stat"><small data-i18n="sim_s3">شهادة SSL</small><strong id="sim-ssl">Valid (84d)</strong></div>
+              <div class="sim-stat"><small data-i18n="sim_s4">نسبة الاستقرار (30d)</small><strong id="sim-uptime">99.98%</strong></div>
+            </div>
+          </div>
+
+          <div class="sim-box audit-box">
+            <h3 style="margin-bottom:6px">🔍 افحص موقعك واخد تقرير كامل</h3>
+            <p style="color:var(--muted);font-size:14px;margin-bottom:14px">اكتب رابط الموقع (للمواقع اللي تملكها أو عندك إذن بفحصها):</p>
+            <form id="audit-form" class="audit-form">
+              <input id="audit-url" type="text" placeholder="example.com" required aria-label="رابط الموقع">
+              <button type="submit" class="btn" id="audit-btn">افحص الموقع</button>
+            </form>
+            <div id="audit-results" aria-live="polite"></div>
+          </div>
+
+          <div class="monitor">
+            <div>
+              <div class="eyebrow"><span class="spark">◉</span><span data-i18n="mon_eye">رصد استباقي</span></div>
+              <h2 data-i18n="mon_h2">المراقبة مش بس إن الصفحة تفتح</h2>
+              <p style="color:var(--muted)" data-i18n="mon_p">بناخد أفضل الممارسات من منصات مثل Better Stack وUptimeRobot: فحص دوري، قياس سرعة السيرفر، متابعة SSL والدومين، وسجل واضح لكل تنبيه.</p>
+              <ul class="monitorlist">
+                <li><span class="check">✓</span><span data-i18n="ml1">فحص توفر الموقع والتنبيه عند رصد توقف أو بطء مفاجئ.</span></li>
+                <li><span class="check">✓</span><span data-i18n="ml2">متابعة زمن الاستجابة (Response Time) والأخطاء الفنية 5xx/4xx.</span></li>
+                <li><span class="check">✓</span><span data-i18n="ml3">تذكير مبكر بمواعيد تجديد الدومين وشهادة الأمان SSL.</span></li>
+                <li><span class="check">✓</span><span data-i18n="ml4">اتفاق مسبق على جهة استلام التنبيه ونطاق التدخل.</span></li>
+              </ul>
+            </div>
+            <div class="board">
+              <div class="dashhead" style="padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:8px">
+                <strong data-i18n="board_h">عناصر المراقبة القياسية</strong>
+                <span class="demo-badge" data-i18n="board_b">نموذج تقني</span>
+              </div>
+              <div class="watch"><div class="watchname"><span class="watchicon">◎</span><span><strong data-i18n="w1_t">توفر الموقع (Uptime)</strong><small data-i18n="w1_d">فحص كل 30 – 60 ثانية</small></span></div><span class="watchstate" data-i18n="w1_s">نشط 24/7</span></div>
+              <div class="watch"><div class="watchname"><span class="watchicon">↗</span><span><strong data-i18n="w2_t">سرعة الاستجابة (TTFB)</strong><small data-i18n="w2_d">رصد التغير في أداء السيرفر</small></span></div><span class="watchstate amber" data-i18n="w2_s">مؤشر أداء</span></div>
+              <div class="watch"><div class="watchname"><span class="watchicon">◇</span><span><strong data-i18n="w3_t">SSL والدومين</strong><small data-i18n="w3_d">تنبيه قبل الانتهاء بـ 30 و 7 أيام</small></span></div><span class="watchstate amber" data-i18n="w3_s">تنبيه مبكر</span></div>
+              <div class="sparkline-wrap">
+                <div class="sparkline-head"><span data-i18n="spark_l">منحنى زمن الاستجابة (آخر 12 ساعة)</span><span class="mono" style="color:var(--mint)">Avg: 121ms</span></div>
+                <svg viewBox="0 0 400 70" width="100%" height="70" aria-hidden="true">
+                  <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4deeea" stop-opacity=".35"/><stop offset="1" stop-color="#4deeea" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0,48 L35,42 L70,46 L105,34 L140,39 L175,26 L210,36 L245,41 L280,22 L315,30 L350,25 L400,20 L400,70 L0,70 Z" fill="url(#sg)"/>
+                  <path d="M0,48 L35,42 L70,46 L105,34 L140,39 L175,26 L210,36 L245,41 L280,22 L315,30 L350,25 L400,20" fill="none" stroke="#4deeea" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: RESPONSE -->
+    <section class="page" data-page="response">
+      <div class="page-banner">
+        <div class="wrap">
+          <div class="breadcrumb"><button data-route="home" data-i18n="nav_home">الرئيسية</button> / <span data-i18n="nav_response">بعد التنبيه</span></div>
+          <h1 data-i18n="res_page_h1">وضوح كامل قبل الاشتراك</h1>
+          <p data-i18n="res_page_p">المراقبة ترصد المشكلة فورًا. والخطوة بعدها نتفق عليها بوضوح قبل ما نبدأ.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="wrap">
+          <div class="grid-3">
+            <article class="glow-card response-card"><span class="response-num">01 / <span data-i18n="r1_n">نحدد</span></span><h3 data-i18n="r1_t">إيه اللي هنتابعه؟</h3><p data-i18n="r1_d">توفر الموقع، زمن الاستجابة، شهادة الأمان SSL، ومواعيد تجديد الدومين حسب احتياجك الفعلي.</p></article>
+            <article class="glow-card response-card"><span class="response-num">02 / <span data-i18n="r2_n">نوصّل التنبيه</span></span><h3 data-i18n="r2_t">مين يتصرف لو ظهر خلل؟</h3><p data-i18n="r2_d">نتفق على جهة استلام التنبيهات (واتساب، بريد إلكتروني، أو فريقك التقني) وسرعة الإشعار.</p></article>
+            <article class="glow-card response-card"><span class="response-num">03 / <span data-i18n="r3_n">نعالج</span></span><h3 data-i18n="r3_t">هل الإصلاح ضمن الباقة؟</h3><p data-i18n="r3_d">نوضح مسبقًا إذا كانت معالجة الأعطال الطارئة مشمولة في الباقة أو تحتاج عرض إصلاح منفصل.</p></article>
+          </div>
+          <p class="response-note" data-i18n="res_note">الشفافية دي بتخليك تفرق بين اكتشاف العطل وإصلاحه، وتعرف نطاق الخدمة والتكلفة بدون أي مفاجآت.</p>
+          <div style="margin-top:28px"><a class="btn" href="#contact" data-route="contact" data-i18n="res_cta">ناقش خطة المتابعة لموقعك ←</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: HOW IT WORKS -->
+    <section class="page" data-page="how">
+      <div class="page-banner">
+        <div class="wrap">
+          <div class="breadcrumb"><button data-route="home" data-i18n="nav_home">الرئيسية</button> / <span data-i18n="nav_how">طريقة الشغل</span></div>
+          <h1 data-i18n="how_page_h1">ثلاث خطوات بسيطة، من غير لف</h1>
+          <p data-i18n="how_page_p">نفهم شغلك، نتفق على النطاق والتكلفة، ونطلق الموقع مع متابعة مستمرة.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="wrap">
+          <div class="grid-3">
+            <article class="glow-card step"><span class="stepnum">01 / <span data-i18n="st1_n">نفهم</span></span><h3 data-i18n="st1_t">احكي لنا عن شغلك</h3><p data-i18n="st1_d">نعرف هدف الموقع، جمهورك المستهدف، والخدمات أو الصفحات اللي محتاجها فعلًا.</p></article>
+            <article class="glow-card step"><span class="stepnum">02 / <span data-i18n="st2_n">نجهّز</span></span><h3 data-i18n="st2_t">نحدد الخطة والتكلفة</h3><p data-i18n="st2_d">نوضح عدد الصفحات، المميزات، الدومين والاستضافة، والمدة الزمنية قبل بداية التنفيذ.</p></article>
+            <article class="glow-card step"><span class="stepnum">03 / <span data-i18n="st3_n">نطلق ونتابع</span></span><h3 data-i18n="st3_t">موقعك يبدأ شغله</h3><p data-i18n="st3_d">نرفع الموقع على الاستضافة، نفعّل SSL والمراقبة، ونسلّمك كل بياناتك كاملة.</p></article>
+          </div>
+
+          <div class="media-grid">
+            <article class="glow-card media-card">
+              <div class="media-thumb">
+                <img src="https://images.unsplash.com/photo-1622295023368-8d348ed7140e?auto=format&fit=crop&w=1200&q=80" alt="Minimalist dark developer setup" loading="lazy" onerror="this.style.display='none'">
+                <span class="media-tag" data-i18n="tag_clean">تنفيذ دقيق</span>
+              </div>
+              <div class="media-body">
+                <h3 data-i18n="hm1_t">ملكية كاملة للدومين والكود</h3>
+                <p data-i18n="hm1_d">كل حسابات الدومين والاستضافة بتكون باسمك، مع تسليم منظم وواضح لكل تفاصيل التشغيل.</p>
+              </div>
+            </article>
+            <article class="glow-card media-card">
+              <div class="media-thumb">
+                <img src="https://images.unsplash.com/photo-1771922748624-b205cf5d002d?auto=format&fit=crop&w=1200&q=80" alt="Dark web dashboard preview" loading="lazy" onerror="this.style.display='none'">
+                <span class="media-tag" data-i18n="tag_post">ما بعد الإطلاق</span>
+              </div>
+              <div class="media-body">
+                <h3 data-i18n="hm2_t">متابعة مستمرة وتقارير واضحة</h3>
+                <p data-i18n="hm2_d">بعد الإطلاق تقدر تكمل معانا بباقة رعاية ومتابعة تحمي استثمارك وتضمن استقرار الموقع.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: PLANS -->
+    <section class="page" data-page="plans">
+      <div class="page-banner">
+        <div class="wrap">
+          <div class="breadcrumb"><button data-route="home" data-i18n="nav_home">الرئيسية</button> / <span data-i18n="nav_plans">الباقات</span></div>
+          <h1 data-i18n="pln_page_h1">اختار نقطة البداية المناسبة</h1>
+          <p data-i18n="pln_page_p">كل مشروع مختلف؛ بنحدد السعر بدقة بعد معرفة الصفحات والمميزات المطلوبة.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="wrap">
+          <div class="grid-3">
+            <article class="glow-card plan">
+              <span class="planlabel" data-i18n="p1_l">بداية سريعة</span>
+              <h3 data-i18n="p1_t">صفحة تعريفية</h3>
+              <p data-i18n="p1_d">لما تحتاج تعرض نشاطك باحترافية وتسهّل على العميل التواصل معاك.</p>
+              <ul>
+                <li data-i18n="p1_f1">صفحة واحدة متجاوبة بالكامل</li>
+                <li data-i18n="p1_f2">تعريف بالخدمات وطرق التواصل</li>
+                <li data-i18n="p1_f3">ربط مباشر بواتساب ونموذج طلب</li>
+              </ul>
+              <a class="quiet" href="#contact" data-route="contact" data-i18n="p1_cta">اطلب عرض سعر</a>
+            </article>
+            <article class="glow-card plan featured">
+              <span class="planlabel" data-i18n="p2_l">الأكثر طلبًا · للأعمال</span>
+              <h3 data-i18n="p2_t">موقع أعمال متكامل</h3>
+              <p data-i18n="p2_d">حضور رقمي منظم لشركة أو مقدم خدمة بصفحات متعددة وتجهيز كامل.</p>
+              <ul>
+                <li data-i18n="p2_f1">صفحات متعددة حسب نشاطك</li>
+                <li data-i18n="p2_f2">تجهيز الدومين والاستضافة وSSL</li>
+                <li data-i18n="p2_f3">تهيئة أساسية لمحركات البحث SEO</li>
+                <li data-i18n="p2_f4">خطة متابعة وصيانة بعد الإطلاق</li>
+              </ul>
+              <a class="btn" href="#contact" data-route="contact" data-i18n="p2_cta">خلينا نحدد احتياجك</a>
+            </article>
+            <article class="glow-card plan">
+              <span class="planlabel" data-i18n="p3_l">موقعك شغال بالفعل</span>
+              <h3 data-i18n="p3_t">رعاية ومتابعة</h3>
+              <p data-i18n="p3_d">لما يكون عندك موقع وتحتاج حد يتابع توفره وسرعته وتحديثاته التقنية.</p>
+              <ul>
+                <li data-i18n="p3_f1">مراقبة التوفر ومؤشرات الأداء</li>
+                <li data-i18n="p3_f2">متابعة SSL وتجديد الدومين</li>
+                <li data-i18n="p3_f3">توضيح نطاق الدعم قبل الاشتراك</li>
+              </ul>
+              <a class="quiet" href="#contact" data-route="contact" data-i18n="p3_cta">احكي لنا عن موقعك</a>
+            </article>
+          </div>
+
+          <!-- Interactive Scope Builder -->
+          <div class="estimator">
+            <h3 style="margin-bottom:6px" data-i18n="est_h">⚡ جهّز نطاق مشروعك وابعته مباشرة</h3>
+            <p class="est-intro" data-i18n="est_p">علم على العناصر اللي محتاجها عشان نجهزلك رسالة واتساب دقيقة بمشروعك:</p>
+            <div class="est-grid">
+              <div class="est-options">
+                <label class="est-check"><span data-i18n="eo1">تصميم وتطوير موقع جديد</span><input type="checkbox" class="scope-item" value="eo1" checked></label>
+                <label class="est-check"><span data-i18n="eo2">حجز وربط الدومين والاستضافة</span><input type="checkbox" class="scope-item" value="eo2"></label>
+                <label class="est-check"><span data-i18n="eo3">مراقبة التوفر والأداء 24/7</span><input type="checkbox" class="scope-item" value="eo3" checked></label>
+                <label class="est-check"><span data-i18n="eo4">دعم لغتين (عربي + إنجليزي)</span><input type="checkbox" class="scope-item" value="eo4"></label>
+              </div>
+              <div class="est-summary">
+                <strong class="est-summary-title" data-i18n="est_sum_t">ملخص النطاق المختار:</strong>
+                <p id="scope-preview" class="scope-preview"></p>
+                <button type="button" class="btn est-btn" id="send-scope-btn" data-i18n="est_btn">إرسال النطاق في رسالة واتساب ←</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: FAQ -->
+    <section class="page" data-page="faq">
+      <div class="page-banner">
+        <div class="wrap">
+          <div class="breadcrumb"><button data-route="home" data-i18n="nav_home">الرئيسية</button> / <span data-i18n="nav_faq">الأسئلة الشائعة</span></div>
+          <h1 data-i18n="faq_page_h1">أسئلة شائعة قبل ما تبدأ</h1>
+          <p data-i18n="faq_page_p">إجابات واضحة على أكتر الأسئلة اللي بتوصلنا عن التصميم والمراقبة والاستضافة.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="wrap" style="max-width:860px">
+          <div class="faq-filters">
+            <button type="button" class="pill active" data-faq-cat="all" data-i18n="fc_all">الكل</button>
+            <button type="button" class="pill" data-faq-cat="design" data-i18n="fc_design">التصميم والأسعار</button>
+            <button type="button" class="pill" data-faq-cat="monitor" data-i18n="fc_monitor">المراقبة</button>
+            <button type="button" class="pill" data-faq-cat="domain" data-i18n="fc_domain">الدومين والاستضافة</button>
+          </div>
+          <div id="faq-list">
+            <details class="faq" data-cat="monitor"><summary data-i18n="q1">عندي موقع جاهز. ينفع أطلب متابعة بس؟</summary><p data-i18n="a1">أيوه، ابعت رابط الموقع واحتياجك. نراجع الحالة ونحدد نطاق المتابعة أو الصيانة المناسب قبل ما نبدأ.</p></details>
+            <details class="faq" data-cat="design"><summary data-i18n="q2">هل سعر الموقع ثابت؟</summary><p data-i18n="a2">السعر بيتحدد حسب عدد الصفحات والمحتوى والمميزات والتكاملات المطلوبة. بنوضح النطاق والتكلفة قبل التنفيذ.</p></details>
+            <details class="faq" data-cat="domain"><summary data-i18n="q3">ممكن تساعدوني في الدومين والاستضافة؟</summary><p data-i18n="a3">نقدر نساعد في الاختيار والربط والتجهيز. قبل الحجز، بنوضح بيانات الملكية والتجديد والتكلفة ضمن عرض المشروع.</p></details>
+            <details class="faq" data-cat="domain"><summary data-i18n="q4">هل فيه تكلفة تجديد سنوية؟</summary><p data-i18n="a4">الدومين والاستضافة غالبًا لهم تجديد سنوي. بنوضح قيمة وموعد تجديد كل خدمة في العرض، قبل الحجز.</p></details>
+            <details class="faq" data-cat="monitor"><summary data-i18n="q5">هل المراقبة تشمل إصلاح المشكلة؟</summary><p data-i18n="a5">المراقبة تكشف المشكلة وترسل التنبيه. هل الإصلاح داخل الباقة أو بعرض منفصل بيتحدد بوضوح قبل الاشتراك.</p></details>
+            <details class="faq" data-cat="design"><summary data-i18n="q6">إيه اللي بيحصل بعد إطلاق الموقع؟</summary><p data-i18n="a6">تقدر تطلب متابعة أو صيانة حسب احتياجك، زي مراجعة التحديثات والأخطاء الفنية. بنوضح نطاق الدعم وما يشمله العرض مقدمًا.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: CONTACT -->
+    <section class="page" data-page="contact">
+      <div class="page-banner">
+        <div class="wrap">
+          <div class="breadcrumb"><button data-route="home" data-i18n="nav_home">الرئيسية</button> / <span data-i18n="nav_contact">تواصل معنا</span></div>
+          <h1 data-i18n="cnt_page_h1">نبدأ من هنا</h1>
+          <p data-i18n="cnt_page_p">قولنا محتاج إيه، ونرتب لك الخطوة الجاية برسالة واضحة على واتساب.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="wrap contactbox">
+          <div>
+            <div class="eyebrow"><span class="spark">⚡</span><span data-i18n="cnt_eye">تواصل مباشر</span></div>
+            <h2 class="contact-title" data-i18n="cnt_h2">احكي لنا عن مشروعك</h2>
+            <p class="contact-p" data-i18n="cnt_p">اكتب تفاصيل بسيطة عن مشروعك. هيفتح لك واتساب برسالة جاهزة تراجعها وتبعتها فورًا.</p>
+            <div class="contactdetail"><span class="icon">✆</span><span><small data-i18n="cnt_phone_l">اتصال أو واتساب</small><strong><a href="tel:+201092919544">010 9291 9544</a></strong></span></div>
+            <div class="contactdetail"><span class="icon">✉</span><span><small data-i18n="cnt_email_l">البريد الإلكتروني</small><strong><a href="mailto:husseinshahmed@gmail.com">husseinshahmed@gmail.com</a></strong></span></div>
+          </div>
+          <form id="contact-form">
+            <div class="field"><label for="name" data-i18n="f_name">اسمك</label><input id="name" name="name" autocomplete="name" placeholder="الاسم" required></div>
+            <div class="field"><label for="phone" data-i18n="f_phone">رقم الموبايل</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
+            <div class="field full">
+              <label for="service" data-i18n="f_srv">الخدمة اللي مهتم بيها</label>
+              <select id="service" name="service">
+                <option value="opt1" data-i18n="opt1">تصميم وتطوير موقع</option>
+                <option value="opt2" data-i18n="opt2">متابعة وصيانة موقع</option>
+                <option value="opt3" data-i18n="opt3">دومين واستضافة</option>
+                <option value="opt4" data-i18n="opt4">لسه بحدد احتياجي</option>
+              </select>
+            </div>
+            <div class="field full"><label for="details" data-i18n="f_det">تفاصيل المشروع</label><textarea id="details" name="details" placeholder="عندك موقع حالي؟ إيه هدفك أو المشكلة اللي بتواجهك؟"></textarea></div>
+            <p class="formnote" data-i18n="f_note">البيانات هتتحط في رسالة واتساب تقدر تراجعها قبل الإرسال.</p>
+            <button class="btn submit" type="submit" data-i18n="f_submit">كمّل على واتساب ←</button>
+            <p class="formstatus" id="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footrow">
+        <a class="footbrand" href="#home" data-route="home">FLASH ⚡</a>
+        <div data-i18n="foot_tag">تصميم مواقع · متابعة مباشرة · دومين واستضافة</div>
+        <nav class="footlinks">
+          <a href="#services" data-route="services" data-i18n="nav_services">الخدمات</a>
+          <a href="#monitoring" data-route="monitoring" data-i18n="nav_monitoring">المتابعة</a>
+          <a href="#plans" data-route="plans" data-i18n="nav_plans">الباقات</a>
+          <a href="#contact" data-route="contact" data-i18n="nav_contact">تواصل معنا</a>
+          <a href="https://wa.me/201092919544" target="_blank" rel="noopener noreferrer" data-i18n="wa_link">واتساب</a>
+        </nav>
+      </div>
+      <div class="footbottom">
+        <span>© <span id="year"></span> Flash. <span data-i18n="rights">كل الحقوق محفوظة.</span></span>
+        <span class="mono">● ALL SYSTEMS OPERATIONAL</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
