@@ -1,8 +1,6 @@
-// api/admin-check.js — Vercel Serverless Function
-// Checks admin username + password sent from admin.html.
-// Environment variables required: ADMIN_USERNAME and ADMIN_PASSWORD
-
+// POST /api/admin-check  body: { username, password } → { ok, token }
 const crypto = require("crypto");
+const { makeToken } = require("../lib/auth");
 
 function safeEqual(x, y) {
   const a = Buffer.from(String(x));
@@ -14,7 +12,6 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
-
   const expUser = process.env.ADMIN_USERNAME;
   const expPass = process.env.ADMIN_PASSWORD;
   if (!expUser || !expPass) {
@@ -27,5 +24,6 @@ module.exports = async function handler(req, res) {
   }
 
   const ok = safeEqual(body?.username || "", expUser) && safeEqual(body?.password || "", expPass);
-  return res.status(ok ? 200 : 401).json({ ok });
+  if (!ok) return res.status(401).json({ ok: false, error: "اسم المستخدم أو كلمة المرور غلط" });
+  return res.status(200).json({ ok: true, token: makeToken() });
 };

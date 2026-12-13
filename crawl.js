@@ -64,22 +64,31 @@
     return wrap;
   }
 
-  async function getJson(path) {
-    const r = await fetch(path);
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || "حصل خطأ");
+  function authHeaders(extra) {
+    const t = sessionStorage.getItem("flashAdminToken");
+    return Object.assign({}, extra || {}, t ? { Authorization: "Bearer " + t } : {});
+  }
+
+  async function handle(r) {
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const err = new Error(d.error || "حصل خطأ");
+      err.status = r.status;
+      throw err;
+    }
     return d;
   }
 
+  async function getJson(path) {
+    return handle(await fetch(path, { headers: authHeaders() }));
+  }
+
   async function postJson(path, body) {
-    const r = await fetch(path, {
+    return handle(await fetch(path, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: authHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify(body)
-    });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || "حصل خطأ");
-    return d;
+    }));
   }
 
   async function pool(items, size, worker) {
@@ -162,6 +171,35 @@
     return bar;
   }
 
+  function renderGsc(g) {
+    if (g.error) {
+      return section("4. حالة الفهرسة في جوجل", el("p", "audit-warn", "تعذر جلب بيانات Search Console: " + g.error));
+    }
+    const wrap = el("div");
+    const byState = {};
+    g.inspect.forEach((r) => {
+      const k = r.error ? "تعذر الفحص" : (r.coverage || r.verdict || "غير معروف");
+      byState[k] = (byState[k] || 0) + 1;
+    });
+    const summary = el("div", "audit-scores");
+    Object.entries(byState).forEach(([k, v]) => {
+      const box = el("div", "audit-score");
+      box.appendChild(el("strong", null, String(v)));
+      box.appendChild(el("small", null, k));
+      summary.appendChild(box);
+    });
+    wrap.appendChild(summary);
+    wrap.appendChild(table(
+      ["الصفحة", "الحكم", "حالة التغطية", "آخر زحف"],
+      g.inspect.map((r) => [r.url, r.error ? "خطأ: " + r.error : r.verdict, r.error ? "—" : r.coverage, r.lastCrawl ? r.lastCrawl.slice(0, 10) : "—"])
+    ));
+    wrap.appendChild(el("p", "audit-note", "أهم كلمات البحث (آخر 28 يوم):"));
+    wrap.appendChild(g.queries.length
+      ? table(["الكلمة", "النقرات", "الظهور", "متوسط الترتيب"], g.queries.map((q) => [q.query, q.clicks, q.impressions, q.position]))
+      : el("p", "audit-note", "لسه مفيش بيانات بحث (البيانات بتتأخر يومين لأسبوع)."));
+    return section("4. حالة الفهرسة في جوجل", wrap);
+  }
+
   function renderReport(d) {
     out.textContent = "";
     out.appendChild(renderCover(d.inputUrl));
@@ -232,14 +270,16 @@
     });
     out.appendChild(section("3. المشاكل مرتبة بالأولوية", wrap));
 
-    // 4. Broken links
+    if (d.gsc) out.appendChild(renderGsc(d.gsc));
+
+    // 5. Broken links
     const brokenTable = broken.length
       ? table(["الرابط المكسور", "الحالة", "موجود في"], broken.slice(0, 100).map((b) => [b.url, b.status || "لا يرد", b.from.slice(0, 2).join("، ")]))
       : el("p", "audit-ok", "مفيش روابط داخلية مكسورة.");
-    out.appendChild(section("4. الروابط الداخلية المكسورة", brokenTable));
+    out.appendChild(section("5. الروابط الداخلية المكسورة", brokenTable));
 
     // 5. Pages detail
-    out.appendChild(section("5. تفاصيل كل صفحة", table(
+    out.appendChild(section("6. تفاصيل كل صفحة", table(
       ["الصفحة", "الحالة", "طول العنوان", "طول الوصف", "H1", "الكلمات", "صور بدون alt"],
       pages.map((p) => [p.url, p.status, p.titleLen, p.descLen, p.h1Count, p.words, p.noAlt])
     )));
@@ -267,7 +307,8 @@
         let p;
         try {
           p = await getJson("/api/page-check?url=" + encodeURIComponent(u));
-        } catch {
+        } catch (e) {
+          if (e.status === 401) throw e;
           p = { status: 0, title: null, titleLen: 0, desc: null, descLen: 0, h1Count: 0, words: 0, noAlt: 0, canonical: null, hreflang: [], hasSchema: false, viewport: false, noindex: false, internalLinks: [], headers: {} };
         }
         p.url = u;
@@ -296,6 +337,27 @@
         .filter((l) => linkStatus.has(l) && (linkStatus.get(l) === 0 || linkStatus.get(l) >= 400))
         .map((l) => ({ url: l, status: linkStatus.get(l), from: sources.get(l) }));
 
+      const gscProp = (document.getElementById("gsc-property")?.value || "").trim();
+      let gscData = null;
+      if (gscProp) {
+        try {
+          setStatus("جاري فحص حالة الفهرسة في جوجل...");
+          const inspect = [];
+          for (let i = 0; i < sm.urls.length; i += 20) {
+            const r = await postJson("/api/gsc", { action: "inspect", property: gscProp, urls: sm.urls.slice(i, i + 20) });
+            inspect.push(...r.results);
+          }
+          let queries = [];
+          try {
+            queries = (await postJson("/api/gsc", { action: "queries", property: gscProp })).rows;
+          } catch { /* queries are optional */ }
+          gscData = { inspect, queries };
+        } catch (e) {
+          if (e.status === 401) throw e;
+          gscData = { error: e.message };
+        }
+      }
+
       setStatus("جاري تجهيز التقرير...");
       renderReport({
         pages,
@@ -304,11 +366,16 @@
         broken,
         sitemapTotal: sm.total,
         inputUrl: raw,
+        gsc: gscData,
         home: sm.urls[0]
       });
       setStatus("تم الفحص ✓");
     } catch (err) {
-      setStatus("تعذر الفحص: " + err.message);
+      if (err.status === 401) {
+        setStatus("انتهت الجلسة. اقفل الصفحة وادخل تاني بكلمة المرور.");
+      } else {
+        setStatus("تعذر الفحص: " + err.message);
+      }
     } finally {
       btn.disabled = false;
     }

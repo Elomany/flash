@@ -1,7 +1,10 @@
 // GET /api/site-meta?url=https://example.com → server-level checks
 const { parseTarget, fetchText } = require("../lib/util");
 
+const { requireAdmin } = require("../lib/auth");
+
 module.exports = async function handler(req, res) {
+  if (!requireAdmin(req, res)) return;
   const target = parseTarget(req.query.url);
   if (!target) return res.status(400).json({ error: "الرابط غير صالح" });
 

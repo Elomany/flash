@@ -1,7 +1,10 @@
 // POST /api/link-check  body: { urls: [...] }  (max 25 per call) → status of each URL
 const { parseTarget, fetchText } = require("../lib/util");
 
+const { requireAdmin } = require("../lib/auth");
+
 module.exports = async function handler(req, res) {
+  if (!requireAdmin(req, res)) return;
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   let body = req.body;

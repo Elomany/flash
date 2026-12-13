@@ -19,7 +19,10 @@ function textOnly(html) {
     .trim();
 }
 
+const { requireAdmin } = require("../lib/auth");
+
 module.exports = async function handler(req, res) {
+  if (!requireAdmin(req, res)) return;
   const target = parseTarget(req.query.url);
   if (!target) return res.status(400).json({ error: "الرابط غير صالح" });
 

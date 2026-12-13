@@ -20,6 +20,7 @@
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "اسم المستخدم أو كلمة المرور غلط");
 
+      sessionStorage.setItem("flashAdminToken", data.token);
       document.body.dataset.admin = "true";
       document.getElementById("login-section").style.display = "none";
       document.getElementById("tool").style.display = "block";
