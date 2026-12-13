@@ -1,0 +1,63 @@
+/* Report action bar */
+.audit-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.audit-note{color:var(--muted);font-size:13px}
+
+/* Sections */
+.report-section{margin-top:22px}
+.report-h{font-family:var(--font-head);font-size:20px;font-weight:800;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.prio-title{font-size:15px;font-weight:800;margin:18px 0 8px}
+.prio-title-high{color:var(--danger)}
+.prio-title-medium{color:var(--accent)}
+.prio-title-low{color:var(--mint)}
+
+/* Client contact modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-card{position:relative;direction:rtl;background:var(--surface);border:1px solid var(--line-bright);border-radius:20px;padding:28px 24px;max-width:400px;width:100%;box-shadow:var(--shadow)}
+.modal-card h3{font-family:var(--font-head);font-size:20px;margin:0 0 8px}
+.modal-text{color:var(--muted);font-size:14px;margin:0 0 16px}
+.modal-close{position:absolute;top:8px;inset-inline-end:12px;background:none;border:0;color:var(--muted);font-size:28px;line-height:1;cursor:pointer}
+.modal-btn{display:flex;justify-content:center;align-items:center;height:46px;border-radius:13px;font-weight:800;font-size:15px;margin-top:10px;text-decoration:none}
+.modal-wa{background:#25d366;color:#04230f}
+.modal-admin{border:1px solid var(--line-bright);color:var(--accent2)}
+
+/* Cover page: shown only when printing */
+.print-cover{display:none}
+
+/* Print / Save as PDF */
+@media print{
+  @page{margin:14mm}
+  .no-print,.modal-overlay{display:none!important}
+  header,footer,.skip,#electric-canvas,.grid-overlay{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  *{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+  .sim-box,.audit-box{border:none!important;padding:0!important}
+
+  .print-cover{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;min-height:250mm;page-break-after:always;border-inline-start:6px solid #000;padding-inline-start:18px}
+  .cover-brand{font-size:22px;font-weight:900;letter-spacing:3px}
+  .cover-title{font-size:34px;font-weight:900;margin:18px 0 10px}
+  .cover-url{font-size:16px;direction:ltr}
+  .cover-date{font-size:14px;color:#444!important}
+  .cover-foot{margin-top:40px;font-size:12px;color:#555!important}
+
+  .report-section{break-inside:auto}
+  .report-h{border-bottom:2px solid #000!important;page-break-after:avoid}
+  .prio-title{page-break-after:avoid}
+  .audit-score,.audit-item,.audit-tech span,.prio{border:1px solid #999!important;break-inside:avoid}
+  .audit-shot{max-width:260px!important;border:1px solid #999!important;break-inside:avoid}
+  .audit-warn{border:1px solid #999!important}
+}
+
+/* Issue cards: where to edit + code */
+.issue-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:rgba(255,255,255,.02);break-inside:avoid}
+.issue-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.issue-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,184,77,.15);color:var(--accent2);font-weight:800;font-size:13px}
+.issue-why{color:var(--muted);font-size:14px;margin:8px 0 0}
+.issue-where{font-size:14px;margin:8px 0 0;padding:8px 12px;border-inline-start:3px solid var(--accent);background:rgba(255,184,77,.06)}
+.issue-label{font-size:13px;color:var(--muted);margin:10px 0 4px}
+.issue-code{font-family:var(--font-mono);font-size:12px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;background:#090c12;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 6px;color:var(--mint)}
+@media print{
+  .issue-card{border:1px solid #999!important;break-inside:avoid}
+  .issue-num{border:1px solid #000!important}
+  .issue-where{border-inline-start:3px solid #000!important}
+  .issue-code{background:#f3f3f3!important;color:#000!important;border:1px solid #bbb!important}
+}
