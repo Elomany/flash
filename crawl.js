@@ -134,8 +134,38 @@
     return groups;
   }
 
+  function renderCover(url) {
+    const c = el("div", "print-cover");
+    c.appendChild(el("div", "cover-brand", "FLASH"));
+    c.appendChild(el("h1", "cover-title", "تقرير فحص الموقع كله"));
+    c.appendChild(el("p", "cover-url", url));
+    c.appendChild(el("p", "cover-date", "التاريخ: " + new Date().toLocaleDateString("ar-EG")));
+    c.appendChild(el("p", "cover-foot", "تم إعداد هذا التقرير بواسطة Flash — تصميم وتطوير المواقع ومتابعتها"));
+    return c;
+  }
+
+  function renderCrawlActions() {
+    const bar = el("div", "audit-actions no-print");
+    const pdfBtn = el("button", "btn", "تحميل التقرير PDF");
+    pdfBtn.type = "button";
+    pdfBtn.addEventListener("click", () => {
+      document.body.classList.add("print-crawl");
+      const done = () => {
+        document.body.classList.remove("print-crawl");
+        window.removeEventListener("afterprint", done);
+      };
+      window.addEventListener("afterprint", done);
+      window.print();
+    });
+    bar.appendChild(pdfBtn);
+    bar.appendChild(el("span", "audit-note", "من نافذة الطباعة اختار Save as PDF"));
+    return bar;
+  }
+
   function renderReport(d) {
     out.textContent = "";
+    out.appendChild(renderCover(d.inputUrl));
+    out.appendChild(renderCrawlActions());
     const { pages, meta, groups, broken, sitemapTotal } = d;
     const totalProblems = Object.values(groups).reduce((s, g) => s + g.count, 0);
 
@@ -273,6 +303,7 @@
         groups: evaluate(pages),
         broken,
         sitemapTotal: sm.total,
+        inputUrl: raw,
         home: sm.urls[0]
       });
       setStatus("تم الفحص ✓");

@@ -71,3 +71,10 @@
   .crawl-table th,.crawl-table td{border:1px solid #999!important}
   .crawl-table th{background:#eee!important}
 }
+
+/* Print only the site-wide crawl report */
+@media print{
+  body.print-crawl #audit-results,
+  body.print-crawl #login-section,
+  body.print-crawl header{display:none!important}
+}
